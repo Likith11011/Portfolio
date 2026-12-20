@@ -3,626 +3,644 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Likith B - AI/ML Student & Developer Portfolio. Exploring Deep Learning, Neural Network Architectures, and Next-Gen AI.">
-    <title>Likith B — AI/ML Student & Developer</title>
+    <meta name="description" content="Likith B — AI & Machine Learning undergraduate in Bangalore building semantic retrieval systems, LLM evaluation tools, and algorithmic software.">
+    <meta property="og:title" content="Likith B — AI/ML Engineering Portfolio">
+    <meta property="og:description" content="AI & Machine Learning undergraduate in Bangalore. Selected engineering work: MemoryOS and PromptDNA.">
+    <meta property="og:type" content="website">
+    <title>Likith B — AI/ML Engineering Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230c0c0e'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%23d49635' stroke-width='1.5'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23f2f0ec'%3ELB%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- INTERACTIVE NEURAL CANVAS BACKGROUND -->
-    <canvas id="neuralCanvas"></canvas>
-    <div class="grid-overlay"></div>
-    <div class="ambient-glow ambient-glow-1"></div>
-    <div class="ambient-glow ambient-glow-2"></div>
-    <div class="ambient-glow ambient-glow-3"></div>
-
-    <!-- FLOATING PILL NAVBAR -->
-    <header class="header-wrapper">
-        <nav class="floating-nav">
-            <a href="#home" class="nav-brand">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-cyan);"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-                Likith B
+    <!-- TOP ARCHITECTURAL NAVIGATION -->
+    <header class="site-header" id="siteHeader">
+        <div class="container header-inner">
+            <a href="#home" class="nav-brand" aria-label="Likith B — Home">
+                <span class="brand-mark" aria-hidden="true">LB</span>
+                <span class="brand-name">Likith B</span>
             </a>
-            <ul class="nav-links">
-                <li><a href="#about" class="nav-link">About</a></li>
-                <li><a href="#skills" class="nav-link">Skills</a></li>
-                <li><a href="#projects" class="nav-link">Projects</a></li>
-                <li><a href="#journey" class="nav-link">Journey</a></li>
-                <li><a href="#credentials" class="nav-link">Credentials</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
-            </ul>
-            <button class="nav-cta" onclick="openResumeModal(event)">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-                Resume
-            </button>
-        </nav>
+
+            <nav class="primary-nav" aria-label="Primary navigation">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#about" class="nav-link">Overview</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#skills" class="nav-link">Stack</a></li>
+                    <li><a href="#journey" class="nav-link">Timeline</a></li>
+                    <li><a href="#credentials" class="nav-link">Credentials</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="btn btn-sm btn-accent" onclick="openResumeModal(event)">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                    Resume
+                </button>
+                <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileNavDrawer" onclick="toggleMobileMenu()">
+                    <svg class="icon-menu" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"></line><line x1="4" y1="12" x2="20" y2="12"></line><line x1="4" y1="17" x2="20" y2="17"></line></svg>
+                    <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile & Tablet Navigation Drawer -->
+        <div class="mobile-nav-drawer" id="mobileNavDrawer" hidden>
+            <nav aria-label="Mobile navigation">
+                <ul class="mobile-nav-list">
+                    <li><a href="#about" class="mobile-nav-link" onclick="closeMobileMenu()">Overview</a></li>
+                    <li><a href="#projects" class="mobile-nav-link" onclick="closeMobileMenu()">Projects</a></li>
+                    <li><a href="#skills" class="mobile-nav-link" onclick="closeMobileMenu()">Stack</a></li>
+                    <li><a href="#journey" class="mobile-nav-link" onclick="closeMobileMenu()">Timeline</a></li>
+                    <li><a href="#credentials" class="mobile-nav-link" onclick="closeMobileMenu()">Credentials</a></li>
+                    <li><a href="#contact" class="mobile-nav-link" onclick="closeMobileMenu()">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-        <div class="container hero-grid">
-            
-            <div class="hero-content">
-                <div class="hero-badge">
-                    <span class="hero-badge-pulse"></span>
-                    3rd-Year AI/ML Student @ Alliance University
-                </div>
-                
-                <h1 class="hero-name">Likith B</h1>
-                
-                <div class="hero-title-typed">
-                    <span id="typedTitle"></span><span class="typed-cursor">|</span>
-                </div>
-                
-                <p class="hero-description">
-                    I am a 3rd-year Artificial Intelligence & Machine Learning student based in Bangalore, passionate about exploring neural network architectures and statistical modeling.
-                </p>
-                
-                <div class="hero-actions">
-                    <a href="#projects" class="btn btn-primary">
-                        Explore Flagship Projects
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </a>
-                    <button class="btn btn-secondary" onclick="openResumeModal(event)">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                        View Resume
-                    </button>
-                    <button class="btn btn-ghost" onclick="copyEmail()">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-                        Copy Email
-                    </button>
-                </div>
+    <main id="main-content">
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="container hero-layout">
+                <div class="hero-content">
+                    <div class="hero-eyebrow">
+                        <span class="status-indicator" aria-hidden="true"></span>
+                        <span>B.Tech AI &amp; ML · Alliance University · Bangalore</span>
+                    </div>
 
-                <div class="hero-socials">
-                    <a href="https://github.com/Likith11011" target="_blank" class="social-chip" title="GitHub">
-                        <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                        GitHub
-                    </a>
-                    <a href="https://www.linkedin.com/in/likithb11011" target="_blank" class="social-chip" title="LinkedIn">
-                        <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                        LinkedIn
-                    </a>
-                    <a href="https://leetcode.com/u/Likith_1215/" target="_blank" class="social-chip" title="LeetCode">
-                        <svg viewBox="0 0 24 24"><path d="M16.102 17.93l-2.697 2.607c-.466.451-1.211.451-1.677 0l-4.51-4.359a1.157 1.157 0 0 1 0-1.62l1.677-1.62c.466-.451 1.211-.451 1.677 0l1.97 1.9a.18.18 0 0 0 .25 0l5.803-5.608a1.157 1.157 0 0 1 1.677 0l1.677 1.62a1.158 1.158 0 0 1 0 1.62l-7.667 7.408zm-9.845-9.61a1.158 1.158 0 0 1 0-1.62l1.677-1.62a1.157 1.157 0 0 1 1.677 0l6.818 6.59c.466.45.466 1.18 0 1.62l-1.677 1.62a1.158 1.158 0 0 1-1.677 0l-6.818-6.59z"/></svg>
-                        LeetCode
-                    </a>
-                    <a href="https://www.hackerrank.com/profile/blikithbtech24" target="_blank" class="social-chip" title="HackerRank">
-                        <svg viewBox="0 0 24 24"><path d="M22.062 6.551l-4.385-4.385a.965.965 0 0 0-.683-.284H7.006c-.256 0-.501.102-.683.284L1.938 6.551a.965.965 0 0 0-.284.683v9.531c0 .256.102.501.284.683l4.385 4.385c.182.182.427.284.683.284h9.988c.256 0 .501-.102.683-.284l4.385-4.385a.965.965 0 0 0 .284-.683V7.234c0-.256-.102-.501-.284-.683zm-5.068 7.37H7.006V10.08h9.988v3.841z"/></svg>
-                        HackerRank
-                    </a>
-                </div>
-            </div>
+                    <h1 class="hero-name">Likith B</h1>
+                    <p class="hero-role">AI &amp; Machine Learning Undergraduate &amp; Systems Builder</p>
 
-            <div class="hero-visual">
-                <div class="avatar-card-wrapper">
-                    <div class="avatar-halo"></div>
-                    <div class="avatar-frame">
-                        <img src="profile.jpg" alt="Likith B" class="avatar-img">
+                    <p class="hero-description">
+                        3rd-year Artificial Intelligence &amp; Machine Learning student based in Bangalore. Focused on neural network architectures, semantic vector retrieval, statistical modeling, and clean algorithmic code in Python and C++.
+                    </p>
+
+                    <div class="hero-actions">
+                        <a href="#projects" class="btn btn-primary">
+                            View Engineering Work
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                        </a>
+                        <button type="button" class="btn btn-secondary" onclick="openResumeModal(event)">
+                            View Resume
+                        </button>
+                        <button type="button" class="btn btn-ghost" onclick="copyEmail()">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                            Copy Email
+                        </button>
+                    </div>
+
+                    <div class="hero-socials" aria-label="Developer profiles">
+                        <a href="https://github.com/Likith11011" target="_blank" rel="noopener noreferrer" class="profile-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                            <span>GitHub</span>
+                        </a>
+                        <a href="https://www.linkedin.com/in/likithb11011" target="_blank" rel="noopener noreferrer" class="profile-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                            <span>LinkedIn</span>
+                        </a>
+                        <a href="https://leetcode.com/u/Likith_1215/" target="_blank" rel="noopener noreferrer" class="profile-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.102 17.93l-2.697 2.607c-.466.451-1.211.451-1.677 0l-4.51-4.359a1.157 1.157 0 0 1 0-1.62l1.677-1.62c.466-.451 1.211-.451 1.677 0l1.97 1.9a.18.18 0 0 0 .25 0l5.803-5.608a1.157 1.157 0 0 1 1.677 0l1.677 1.62a1.158 1.158 0 0 1 0 1.62l-7.667 7.408zm-9.845-9.61a1.158 1.158 0 0 1 0-1.62l1.677-1.62a1.157 1.157 0 0 1 1.677 0l6.818 6.59c.466.45.466 1.18 0 1.62l-1.677 1.62a1.158 1.158 0 0 1-1.677 0l-6.818-6.59z"/></svg>
+                            <span>LeetCode</span>
+                        </a>
+                        <a href="https://www.hackerrank.com/profile/blikithbtech24" target="_blank" rel="noopener noreferrer" class="profile-link">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.062 6.551l-4.385-4.385a.965.965 0 0 0-.683-.284H7.006c-.256 0-.501.102-.683.284L1.938 6.551a.965.965 0 0 0-.284.683v9.531c0 .256.102.501.284.683l4.385 4.385c.182.182.427.284.683.284h9.988c.256 0 .501-.102.683-.284l4.385-4.385a.965.965 0 0 0 .284-.683V7.234c0-.256-.102-.501-.284-.683zm-5.068 7.37H7.006V10.08h9.988v3.841z"/></svg>
+                            <span>HackerRank</span>
+                        </a>
                     </div>
                 </div>
+
+                <aside class="hero-portrait-panel" aria-label="Profile portrait and academic metadata">
+                    <div class="portrait-frame">
+                        <img src="profile.jpg" alt="Portrait of Likith B, AI and Machine Learning student" class="portrait-img" width="320" height="360">
+                    </div>
+                    <dl class="portrait-meta">
+                        <div class="portrait-meta-row">
+                            <dt>Location</dt>
+                            <dd>Bangalore, IN</dd>
+                        </div>
+                        <div class="portrait-meta-row">
+                            <dt>Degree</dt>
+                            <dd>B.Tech AI &amp; ML (2024–2028)</dd>
+                        </div>
+                        <div class="portrait-meta-row">
+                            <dt>Focus</dt>
+                            <dd>RAG, Vector Search, ML</dd>
+                        </div>
+                    </dl>
+                </aside>
             </div>
+        </section>
 
-        </div>
-    </section>
+        <!-- 01 / OVERVIEW -->
+        <section class="section-block" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-index">01 / Overview</span>
+                    <h2 class="section-title">Engineering background and focus</h2>
+                    <p class="section-subtitle">Combining mathematical fundamentals, algorithmic rigor, and full-stack AI implementation.</p>
+                </div>
 
-    <!-- ABOUT ME: BENTO GRID -->
-    <section class="section-padding" id="about">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-kicker">// Profile & Focus</span>
-                <h2 class="section-title">Architecting the Future of AI Systems</h2>
-                <p class="section-subtitle">Bridging theoretical neural concepts with production-grade engineering.</p>
-            </div>
+                <div class="overview-layout">
+                    <div class="overview-narrative">
+                        <h3 class="subsection-title">Background &amp; Objective</h3>
+                        <p class="prose-paragraph">
+                            I am a 3rd-year AI/ML undergraduate who transitioned from core software engineering into specialized machine learning systems and algorithmic design. I spend my time building end-to-end applied AI projects, studying linear algebra and statistical modeling, and practicing data structures and algorithms.
+                        </p>
+                        <p class="prose-paragraph">
+                            My immediate goal is to join an AI/ML engineering internship or research fellowship where I can contribute to experimental pipelines, retrieval architectures, and measurable model evaluation.
+                        </p>
+                        <blockquote class="engineering-principle">
+                            "Understand the underlying mathematics, write clean and efficient code, and iterate relentlessly."
+                        </blockquote>
+                    </div>
 
-            <div class="bento-grid">
-                
-                <!-- Main Narrative Card (Span 8) -->
-                <div class="bento-card bento-col-8 spotlight-card">
-                    <div>
-                        <div class="bento-card-header">
-                            <span class="section-kicker" style="margin-bottom: 0;">Biography</span>
-                            <div class="bento-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+                    <div class="overview-ledger" aria-label="Key academic and engineering summary">
+                        <div class="ledger-row">
+                            <div class="ledger-value">94.5%</div>
+                            <div class="ledger-meta">
+                                <div class="ledger-label">12th / PUC Distinction</div>
+                                <div class="ledger-detail">Science stream (PCMB) at Surana Independent P.U College</div>
                             </div>
                         </div>
-                        <h3 class="bento-title">Curiosity-Driven AI Practitioner</h3>
-                        <p class="bento-text">
-                            A dedicated 3rd-year AI/ML student who transitioned from a fascination with core software engineering to specialized machine learning systems and algorithmic design. Active in building research-backed projects and mastering complex data structures.
+                        <div class="ledger-row">
+                            <div class="ledger-value">02</div>
+                            <div class="ledger-meta">
+                                <div class="ledger-label">Deployed Full-Stack AI Systems</div>
+                                <div class="ledger-detail">MemoryOS (Vector RAG) and PromptDNA (LLM Scoring)</div>
+                            </div>
+                        </div>
+                        <div class="ledger-row">
+                            <div class="ledger-value">03</div>
+                            <div class="ledger-meta">
+                                <div class="ledger-label">Verified Certifications</div>
+                                <div class="ledger-detail">Oracle Cloud AI Foundations and NPTEL DSA &amp; DBMS</div>
+                            </div>
+                        </div>
+                        <div class="ledger-domains">
+                            <span class="ledger-domains-label">Core disciplines</span>
+                            <ul class="domain-list">
+                                <li>Mathematical Intuition</li>
+                                <li>Algorithmic Logic</li>
+                                <li>Clean Code</li>
+                                <li>Rapid Prototyping</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 02 / SELECTED ENGINEERING PROJECTS -->
+        <section class="section-block" id="projects">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-index">02 / Engineering Projects</span>
+                    <h2 class="section-title">Selected systems built and deployed</h2>
+                    <p class="section-subtitle">Applied AI applications covering vector retrieval, RAG orchestration, and deterministic + LLM evaluation.</p>
+                </div>
+
+                <div class="projects-list">
+                    <!-- Project 1: MemoryOS -->
+                    <article class="project-entry">
+                        <div class="project-media">
+                            <div class="media-bar" aria-hidden="true">
+                                <span class="media-dot"></span>
+                                <span class="media-dot"></span>
+                                <span class="media-dot"></span>
+                                <span class="media-url">memory-os-4pyc.vercel.app</span>
+                            </div>
+                            <img src="memory_os.png" alt="MemoryOS platform interface showing semantic second brain workspace and analytics" class="project-screenshot" loading="lazy">
+                        </div>
+
+                        <div class="project-details">
+                            <div class="project-meta-strip">
+                                <span class="project-tag">Full-Stack AI &amp; Vector Retrieval</span>
+                                <span class="project-scope">Solo Developer · May–Jul 2026</span>
+                            </div>
+                            <h3 class="project-heading">MemoryOS</h3>
+                            <p class="project-desc">
+                                An AI-powered contextual semantic memory retrieval system that processes and indexes notes, PDFs, code snippets, and web articles—enabling retrieval by semantic meaning rather than literal keyword matches.
+                            </p>
+
+                            <dl class="architecture-specs">
+                                <div class="spec-item">
+                                    <dt>Vector Indexing</dt>
+                                    <dd>Generates 384-dimensional embeddings via <code>sentence-transformers</code> (<code>all-MiniLM-L6-v2</code>) stored in ChromaDB with cosine similarity search and per-user vector isolation.</dd>
+                                </div>
+                                <div class="spec-item">
+                                    <dt>RAG Pipeline</dt>
+                                    <dd>Retrieval-Augmented Generation chat powered by Groq API (LLaMA 3.3 70B), grounding real-time answers in retrieved user context.</dd>
+                                </div>
+                                <div class="spec-item">
+                                    <dt>Workflow Modules</dt>
+                                    <dd>Exam revision flashcards with difficulty tracking, project ideas Kanban board, JWT authentication, and automated AI tag generation.</dd>
+                                </div>
+                            </dl>
+
+                            <div class="tech-stack-row" aria-label="MemoryOS technology stack">
+                                <span class="tech-chip">Next.js 14</span>
+                                <span class="tech-chip">TypeScript</span>
+                                <span class="tech-chip">FastAPI</span>
+                                <span class="tech-chip">Python</span>
+                                <span class="tech-chip">ChromaDB</span>
+                                <span class="tech-chip">PostgreSQL</span>
+                                <span class="tech-chip">Groq LLaMA 3.3</span>
+                            </div>
+
+                            <div class="project-links-row">
+                                <a href="https://memory-os-4pyc.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    Live Demo
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </a>
+                                <a href="https://github.com/Likith11011/Memory-OS" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                    Source Repository
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2: PromptDNA -->
+                    <article class="project-entry project-entry-alt">
+                        <div class="project-media">
+                            <div class="media-bar" aria-hidden="true">
+                                <span class="media-dot"></span>
+                                <span class="media-dot"></span>
+                                <span class="media-dot"></span>
+                                <span class="media-url">prompt-dna-pi.vercel.app</span>
+                            </div>
+                            <img src="prompt_dna.png" alt="PromptDNA application screenshot showing prompt scoring dimensions and analyzer interface" class="project-screenshot" loading="lazy">
+                        </div>
+
+                        <div class="project-details">
+                            <div class="project-meta-strip">
+                                <span class="project-tag">AI Developer Tools &amp; Evaluation</span>
+                                <span class="project-scope">Duo Project · Apr–Jun 2026</span>
+                            </div>
+                            <h3 class="project-heading">PromptDNA</h3>
+                            <p class="project-desc">
+                                An AI prompt intelligence and coaching system for LLM communication. Evaluates, scores, and refines natural-language prompts across structured quality dimensions to produce repeatable instruction templates.
+                            </p>
+
+                            <dl class="architecture-specs">
+                                <div class="spec-item">
+                                    <dt>Hybrid Scoring (0–100)</dt>
+                                    <dd>Combines deterministic structural heuristic rules with qualitative LLaMA 3 evaluations for reproducible multi-dimensional scoring.</dd>
+                                </div>
+                                <div class="spec-item">
+                                    <dt>Diagnostics &amp; Analytics</dt>
+                                    <dd>Tracks historical score progression, category distributions, weakness heatmaps, and behavioral prompting archetypes.</dd>
+                                </div>
+                                <div class="spec-item">
+                                    <dt>Automated Optimizer</dt>
+                                    <dd>Rewrites ambiguous or under-constrained prompts into structured, high-precision instruction templates.</dd>
+                                </div>
+                            </dl>
+
+                            <div class="tech-stack-row" aria-label="PromptDNA technology stack">
+                                <span class="tech-chip">Next.js</span>
+                                <span class="tech-chip">TypeScript</span>
+                                <span class="tech-chip">FastAPI</span>
+                                <span class="tech-chip">Python</span>
+                                <span class="tech-chip">Groq LLaMA 3</span>
+                                <span class="tech-chip">PostgreSQL</span>
+                            </div>
+
+                            <div class="project-links-row">
+                                <a href="https://prompt-dna-pi.vercel.app" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                    Live Demo
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                                </a>
+                                <a href="https://github.com/Likith11011/PromptDNA" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                                    Source Repository
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 / TECHNICAL STACK -->
+        <section class="section-block" id="skills">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-index">03 / Technical Stack</span>
+                    <h2 class="section-title">Languages, libraries, and tooling</h2>
+                    <p class="section-subtitle">Core technologies used across coursework, algorithmic practice, and full-stack AI builds.</p>
+                </div>
+
+                <div class="skills-filter-nav" role="tablist" aria-label="Filter technical skills by category">
+                    <button type="button" class="filter-btn active" role="tab" aria-selected="true" onclick="filterSkills('all', this)">All (14)</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" onclick="filterSkills('languages', this)">Programming</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" onclick="filterSkills('aiml', this)">AI &amp; Data Science</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" onclick="filterSkills('frameworks', this)">Libraries</button>
+                    <button type="button" class="filter-btn" role="tab" aria-selected="false" onclick="filterSkills('tools', this)">Databases &amp; Tools</button>
+                </div>
+
+                <div class="skills-matrix" id="skillsMatrix">
+                    <!-- Programming Languages -->
+                    <div class="skill-card" data-category="languages">
+                        <div class="skill-card-top">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-cat">Language</span>
+                        </div>
+                        <span class="skill-level">Advanced · 3 yrs</span>
+                    </div>
+                    <div class="skill-card" data-category="languages">
+                        <div class="skill-card-top">
+                            <span class="skill-name">C++</span>
+                            <span class="skill-cat">Language</span>
+                        </div>
+                        <span class="skill-level">Advanced · 3 yrs</span>
+                    </div>
+                    <div class="skill-card" data-category="languages">
+                        <div class="skill-card-top">
+                            <span class="skill-name">SQL</span>
+                            <span class="skill-cat">Query</span>
+                        </div>
+                        <span class="skill-level">Intermediate · 2 yrs</span>
+                    </div>
+
+                    <!-- AI/ML & Data Science -->
+                    <div class="skill-card" data-category="aiml">
+                        <div class="skill-card-top">
+                            <span class="skill-name">Machine Learning</span>
+                            <span class="skill-cat">AI / ML</span>
+                        </div>
+                        <span class="skill-level">Supervised &amp; Unsupervised</span>
+                    </div>
+                    <div class="skill-card" data-category="aiml">
+                        <div class="skill-card-top">
+                            <span class="skill-name">Regression &amp; Classification</span>
+                            <span class="skill-cat">Modeling</span>
+                        </div>
+                        <span class="skill-level">Algorithmic</span>
+                    </div>
+                    <div class="skill-card" data-category="aiml">
+                        <div class="skill-card-top">
+                            <span class="skill-name">Data Analysis &amp; Visualization</span>
+                            <span class="skill-cat">Pipeline</span>
+                        </div>
+                        <span class="skill-level">Feature Engineering &amp; Cleaning</span>
+                    </div>
+
+                    <!-- Libraries -->
+                    <div class="skill-card" data-category="frameworks">
+                        <div class="skill-card-top">
+                            <span class="skill-name">Pandas</span>
+                            <span class="skill-cat">Library</span>
+                        </div>
+                        <span class="skill-level">Data Wrangling</span>
+                    </div>
+                    <div class="skill-card" data-category="frameworks">
+                        <div class="skill-card-top">
+                            <span class="skill-name">NumPy</span>
+                            <span class="skill-cat">Library</span>
+                        </div>
+                        <span class="skill-level">Array Computing</span>
+                    </div>
+                    <div class="skill-card" data-category="frameworks">
+                        <div class="skill-card-top">
+                            <span class="skill-name">Matplotlib</span>
+                            <span class="skill-cat">Library</span>
+                        </div>
+                        <span class="skill-level">Plotting</span>
+                    </div>
+                    <div class="skill-card" data-category="frameworks">
+                        <div class="skill-card-top">
+                            <span class="skill-name">Seaborn</span>
+                            <span class="skill-cat">Library</span>
+                        </div>
+                        <span class="skill-level">Statistical Visualization</span>
+                    </div>
+
+                    <!-- Databases & Tools -->
+                    <div class="skill-card" data-category="tools">
+                        <div class="skill-card-top">
+                            <span class="skill-name">MySQL</span>
+                            <span class="skill-cat">Database</span>
+                        </div>
+                        <span class="skill-level">Relational DB</span>
+                    </div>
+                    <div class="skill-card" data-category="tools">
+                        <div class="skill-card-top">
+                            <span class="skill-name">Jupyter Notebooks</span>
+                            <span class="skill-cat">Environment</span>
+                        </div>
+                        <span class="skill-level">Interactive Experiments</span>
+                    </div>
+                    <div class="skill-card" data-category="tools">
+                        <div class="skill-card-top">
+                            <span class="skill-name">Google Colab</span>
+                            <span class="skill-cat">Compute</span>
+                        </div>
+                        <span class="skill-level">GPU Notebooks</span>
+                    </div>
+                    <div class="skill-card" data-category="tools">
+                        <div class="skill-card-top">
+                            <span class="skill-name">VS Code</span>
+                            <span class="skill-cat">Tooling</span>
+                        </div>
+                        <span class="skill-level">Core IDE</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 / DEVELOPER TIMELINE -->
+        <section class="section-block" id="journey">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-index">04 / Timeline</span>
+                    <h2 class="section-title">Academic and engineering milestones</h2>
+                    <p class="section-subtitle">Chronological progression from foundational science coursework to deployed AI systems.</p>
+                </div>
+
+                <ol class="timeline-list">
+                    <li class="timeline-entry">
+                        <div class="timeline-period">2022 — 2024</div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-heading">Pre-University Course (12th / PUC)</h3>
+                            <p class="timeline-body">Completed Science Stream (PCMB) at Surana Independent P.U College, Bangalore, graduating with 94.5% distinction.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-entry">
+                        <div class="timeline-period">2024 — 2028</div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-heading">B.Tech in Artificial Intelligence &amp; Machine Learning</h3>
+                            <p class="timeline-body">Commenced undergraduate engineering degree at Alliance University, Bangalore, focusing on data structures, machine learning, and database management systems.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-entry">
+                        <div class="timeline-period">June 2026</div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-heading">Engineered PromptDNA</h3>
+                            <p class="timeline-body">Built and deployed an AI prompt evaluation and coaching application featuring a 0–100 hybrid scoring engine, weakness heatmaps, and automated prompt rewriting.</p>
+                        </div>
+                    </li>
+
+                    <li class="timeline-entry">
+                        <div class="timeline-period">July 2026</div>
+                        <div class="timeline-content">
+                            <h3 class="timeline-heading">Engineered MemoryOS</h3>
+                            <p class="timeline-body">Constructed a semantic second-brain retrieval platform integrating Sentence-Transformers embeddings, ChromaDB vector indexing, and Groq LLaMA 3.3 RAG chat.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        <!-- 05 / CREDENTIALS -->
+        <section class="section-block" id="credentials">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-index">05 / Credentials</span>
+                    <h2 class="section-title">Education, certifications, and achievements</h2>
+                    <p class="section-subtitle">Formal academic background, verified technical certifications, and national competition submissions.</p>
+                </div>
+
+                <div class="credentials-grid">
+                    <!-- Education Column -->
+                    <section class="credential-column" aria-labelledby="col-education">
+                        <h3 class="column-header" id="col-education">Education</h3>
+                        <div class="credential-list">
+                            <div class="credential-item">
+                                <span class="credential-date">2024 — 2028</span>
+                                <div class="credential-title">B.Tech in AI &amp; ML</div>
+                                <div class="credential-org">Alliance University, Bangalore</div>
+                                <div class="credential-desc">DSA, Machine Learning, Database Management Systems.</div>
+                            </div>
+                            <div class="credential-item">
+                                <span class="credential-date">2022 — 2024</span>
+                                <div class="credential-title">Pre-University Course (12th)</div>
+                                <div class="credential-org">Surana Independent P.U College</div>
+                                <div class="credential-desc">Science Stream (PCMB) · <strong>94.5% Distinction</strong></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Certifications Column -->
+                    <section class="credential-column" aria-labelledby="col-certifications">
+                        <h3 class="column-header" id="col-certifications">Certifications</h3>
+                        <div class="credential-list">
+                            <div class="credential-item">
+                                <span class="credential-date">2025</span>
+                                <div class="credential-title">OCI 2025 Certified AI Foundations Associate</div>
+                                <div class="credential-org">Oracle</div>
+                            </div>
+                            <div class="credential-item">
+                                <span class="credential-date">2026</span>
+                                <div class="credential-title">Data Structures and Algorithms</div>
+                                <div class="credential-org">NPTEL</div>
+                            </div>
+                            <div class="credential-item">
+                                <span class="credential-date">2026</span>
+                                <div class="credential-title">Introduction to Database Systems</div>
+                                <div class="credential-org">NPTEL</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Achievements Column -->
+                    <section class="credential-column" aria-labelledby="col-achievements">
+                        <h3 class="column-header" id="col-achievements">Achievements</h3>
+                        <div class="credential-list">
+                            <div class="credential-item">
+                                <span class="credential-date">National AI Hackathon · 2026</span>
+                                <div class="credential-title">Build with AI: Code for Communities</div>
+                                <div class="credential-org">Hack2Skill · Second Edition</div>
+                                <div class="credential-desc">Engineered AI solutions addressing real-world community challenges in a nationwide hackathon.</div>
+                            </div>
+                            <div class="credential-item">
+                                <span class="credential-date">National Challenge · 2026</span>
+                                <div class="credential-title">MemoryVerse AI 2026</div>
+                                <div class="credential-org">Unstop</div>
+                                <div class="credential-desc">Participated in skill-based national challenge with verified proof-of-work submission.</div>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 / CONTACT -->
+        <section class="section-block" id="contact">
+            <div class="container">
+                <div class="contact-panel">
+                    <div class="contact-copy">
+                        <span class="section-index">06 / Contact</span>
+                        <h2 class="contact-heading">Open to AI/ML internships and research collaborations.</h2>
+                        <p class="contact-desc">
+                            Available for engineering internships, research fellowships, and applied machine learning projects. Reach out directly by email or LinkedIn.
                         </p>
-                        <p class="bento-text" style="margin-top: 0.85rem;">
-                            My career objective is to secure an AI/ML internship or research fellowship where I can apply deep learning concepts, build experimental pipelines, and collaborate on cutting-edge solutions.
-                        </p>
                     </div>
-                    <div class="quote-box">
-                        "Understand the underlying mathematics, write clean and efficient code, and iterate relentlessly."
+
+                    <div class="contact-actions">
+                        <a href="mailto:likith301206@gmail.com" class="btn btn-primary">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            likith301206@gmail.com
+                        </a>
+                        <button type="button" class="btn btn-ghost" onclick="copyEmail()">Copy Address</button>
+                        <a href="https://www.linkedin.com/in/likithb11011" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                            LinkedIn
+                        </a>
                     </div>
-                </div>
-
-                <!-- Metric 1: Academic Distinction (Span 4) -->
-                <div class="bento-card bento-col-4 spotlight-card">
-                    <div class="bento-card-header">
-                        <span class="section-kicker" style="margin-bottom: 0;">Academic Standing</span>
-                        <div class="bento-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="stat-number">94.5%</div>
-                        <div class="stat-label">Distinction in 12th / PUC</div>
-                        <p class="bento-text" style="margin-top: 0.5rem; font-size: 0.85rem;">
-                            Graduated with high academic performance in Science stream (PCMB) at Surana Independent P.U College.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Metric 2: Shipped AI Systems (Span 4) -->
-                <div class="bento-card bento-col-4 spotlight-card">
-                    <div class="bento-card-header">
-                        <span class="section-kicker" style="margin-bottom: 0;">Portfolio</span>
-                        <div class="bento-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="stat-number">2</div>
-                        <div class="stat-label">Flagship Full-Stack AI Apps</div>
-                        <p class="bento-text" style="margin-top: 0.5rem; font-size: 0.85rem;">
-                            End-to-end built systems leveraging Vector Databases, RAG, and multi-dimensional LLM analytics.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Metric 3: Certifications (Span 4) -->
-                <div class="bento-card bento-col-4 spotlight-card">
-                    <div class="bento-card-header">
-                        <span class="section-kicker" style="margin-bottom: 0;">Credentials</span>
-                        <div class="bento-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
-                        </div>
-                    </div>
-                    <div>
-                        <div class="stat-number">5+</div>
-                        <div class="stat-label">Verified Certifications</div>
-                        <p class="bento-text" style="margin-top: 0.5rem; font-size: 0.85rem;">
-                            Certified across Oracle Cloud AI Foundations, Deloitte Data Analytics, TCS, and NPTEL DSA/DBMS.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- Strengths & Core Domains (Span 4) -->
-                <div class="bento-card bento-col-4 spotlight-card">
-                    <div class="bento-card-header">
-                        <span class="section-kicker" style="margin-bottom: 0;">Core Strengths</span>
-                        <div class="bento-icon">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
-                        </div>
-                    </div>
-                    <div class="strengths-grid">
-                        <div class="strength-item">
-                            <span class="strength-bullet"></span> Math Intuition
-                        </div>
-                        <div class="strength-item">
-                            <span class="strength-bullet"></span> Algorithmic Logic
-                        </div>
-                        <div class="strength-item">
-                            <span class="strength-bullet"></span> Clean Code
-                        </div>
-                        <div class="strength-item">
-                            <span class="strength-bullet"></span> Rapid Prototyping
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- SKILLS SECTION: INTERACTIVE MATRIX -->
-    <section class="section-padding" id="skills">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-kicker">// Core Arsenal</span>
-                <h2 class="section-title">Technical Skills & Tooling</h2>
-                <p class="section-subtitle">Categorized competencies in software engineering and machine learning.</p>
-            </div>
-
-            <!-- Category Filter Tabs -->
-            <div class="skills-filter-nav">
-                <button class="filter-btn active" onclick="filterSkills('all', this)">All Technologies</button>
-                <button class="filter-btn" onclick="filterSkills('languages', this)">Programming</button>
-                <button class="filter-btn" onclick="filterSkills('aiml', this)">AI & Data Science</button>
-                <button class="filter-btn" onclick="filterSkills('frameworks', this)">Libraries</button>
-                <button class="filter-btn" onclick="filterSkills('tools', this)">Databases & Tools</button>
-            </div>
-
-            <!-- Skills Wrapper -->
-            <div class="skills-wrapper">
-                
-                <!-- Programming Languages -->
-                <div class="skill-pill" data-category="languages">
-                    <span>🐍 Python</span>
-                    <span class="skill-level-tag">Advanced (3 yrs)</span>
-                </div>
-                <div class="skill-pill" data-category="languages">
-                    <span>⚡ C++</span>
-                    <span class="skill-level-tag">Advanced (3 yrs)</span>
-                </div>
-                <div class="skill-pill" data-category="languages">
-                    <span>🗄️ SQL</span>
-                    <span class="skill-level-tag">Intermediate (2 yrs)</span>
-                </div>
-
-                <!-- AI/ML & Data Science -->
-                <div class="skill-pill" data-category="aiml">
-                    <span>🤖 Machine Learning</span>
-                    <span class="skill-level-tag">Supervised & Unsupervised</span>
-                </div>
-                <div class="skill-pill" data-category="aiml">
-                    <span>📈 Regression & Classification</span>
-                    <span class="skill-level-tag">Algorithmic</span>
-                </div>
-                <div class="skill-pill" data-category="aiml">
-                    <span>📊 Data Analysis & Visualization</span>
-                    <span class="skill-level-tag">Feature Engineering</span>
-                </div>
-
-                <!-- Frameworks & Libraries -->
-                <div class="skill-pill" data-category="frameworks">
-                    <span>🐼 Pandas</span>
-                    <span class="skill-level-tag">Data Wrangling</span>
-                </div>
-                <div class="skill-pill" data-category="frameworks">
-                    <span>🔢 NumPy</span>
-                    <span class="skill-level-tag">Array Computing</span>
-                </div>
-                <div class="skill-pill" data-category="frameworks">
-                    <span>📉 Matplotlib</span>
-                    <span class="skill-level-tag">Plotting</span>
-                </div>
-                <div class="skill-pill" data-category="frameworks">
-                    <span>🎨 Seaborn</span>
-                    <span class="skill-level-tag">Statistical Viz</span>
-                </div>
-
-                <!-- Databases & Tools -->
-                <div class="skill-pill" data-category="tools">
-                    <span>🐬 MySQL</span>
-                    <span class="skill-level-tag">Relational DB</span>
-                </div>
-                <div class="skill-pill" data-category="tools">
-                    <span>📓 Jupyter Notebooks</span>
-                    <span class="skill-level-tag">Interactive Dev</span>
-                </div>
-                <div class="skill-pill" data-category="tools">
-                    <span>☁️ Google Colab</span>
-                    <span class="skill-level-tag">GPU Accelerators</span>
-                </div>
-                <div class="skill-pill" data-category="tools">
-                    <span>💻 VS Code</span>
-                    <span class="skill-level-tag">Core IDE</span>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- PROJECTS: BENTO SHOWCASE -->
-    <section class="section-padding" id="projects">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-kicker">// Production Work</span>
-                <h2 class="section-title">Featured Flagship Projects</h2>
-                <p class="section-subtitle">Real-world AI systems built, optimized, and deployed.</p>
-            </div>
-
-            <div class="projects-container">
-                
-                <!-- Project 1: MemoryOS -->
-                <div class="spotlight-card project-bento">
-                    <div class="project-preview">
-                        <img src="memory_os.png" alt="MemoryOS AI Second Brain Platform">
-                    </div>
-                    <div class="project-info">
-                        <span class="project-tag">Full-Stack AI & Vector Retrieval</span>
-                        <h3 class="project-heading">MemoryOS</h3>
-                        <p class="project-desc">
-                            An AI-powered contextual semantic memory retrieval system that processes and indexes notes, PDFs, code snippets, and web articles. Functions as an intelligent second brain retrieving by semantic meaning rather than simple keywords.
-                        </p>
-                        
-                        <ul class="feature-list">
-                            <li class="feature-item">
-                                <span class="feature-check">✓</span>
-                                <span><strong>Semantic Vector Search:</strong> Sentence-transformers (384-dim embeddings) & ChromaDB cosine similarity.</span>
-                            </li>
-                            <li class="feature-item">
-                                <span class="feature-check">✓</span>
-                                <span><strong>RAG Chat Engine:</strong> Retrieval-Augmented Generation powered by Groq LLaMA 3.3 70B.</span>
-                            </li>
-                            <li class="feature-item">
-                                <span class="feature-check">✓</span>
-                                <span><strong>Study Flashcards & Kanban:</strong> Exam revision difficulty engine with user vector isolation.</span>
-                            </li>
-                        </ul>
-
-                        <div class="tech-stack-row">
-                            <span class="tech-chip">Next.js 14</span>
-                            <span class="tech-chip">FastAPI</span>
-                            <span class="tech-chip">Python</span>
-                            <span class="tech-chip">ChromaDB</span>
-                            <span class="tech-chip">PostgreSQL</span>
-                            <span class="tech-chip">Groq LLaMA</span>
-                        </div>
-
-                        <div class="project-links-row">
-                            <a href="https://memory-os-4pyc.vercel.app" target="_blank" class="btn btn-primary">
-                                Launch Live Demo
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                            </a>
-                            <a href="https://github.com/Likith11011/Memory-OS" target="_blank" class="btn btn-secondary">
-                                View Source
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2: PromptDNA -->
-                <div class="spotlight-card project-bento project-bento-reverse">
-                    <div class="project-preview">
-                        <img src="prompt_dna.png" alt="PromptDNA AI Prompt Intelligence Platform">
-                    </div>
-                    <div class="project-info">
-                        <span class="project-tag">AI Developer Tools & Analytics</span>
-                        <h3 class="project-heading">PromptDNA</h3>
-                        <p class="project-desc">
-                            An AI-powered prompt intelligence system and fitness tracker for LLM communication. Analyzes, scores, and refines prompts across key dimensions to turn loose natural language into high-precision prompt templates.
-                        </p>
-                        
-                        <ul class="feature-list">
-                            <li class="feature-item">
-                                <span class="feature-check">✓</span>
-                                <span><strong>Hybrid Scoring (0-100):</strong> Combines deterministic heuristic rules with qualitative LLM evaluations.</span>
-                            </li>
-                            <li class="feature-item">
-                                <span class="feature-check">✓</span>
-                                <span><strong>Weakness Heatmap & Persona:</strong> Detects recurring prompting mistakes and assigns behavioral archetypes.</span>
-                            </li>
-                            <li class="feature-item">
-                                <span class="feature-check">✓</span>
-                                <span><strong>Automated Optimizer:</strong> Rewrites weak prompts into optimized high-performance instructions.</span>
-                            </li>
-                        </ul>
-
-                        <div class="tech-stack-row">
-                            <span class="tech-chip">Next.js</span>
-                            <span class="tech-chip">FastAPI</span>
-                            <span class="tech-chip">LLaMA 3</span>
-                            <span class="tech-chip">PostgreSQL</span>
-                            <span class="tech-chip">Python</span>
-                        </div>
-
-                        <div class="project-links-row">
-                            <a href="https://prompt-dna-pi.vercel.app" target="_blank" class="btn btn-primary">
-                                Launch Live Demo
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                            </a>
-                            <a href="https://github.com/Likith11011/PromptDNA" target="_blank" class="btn btn-secondary">
-                                View Source
-                                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- DEVELOPER JOURNEY: TIMELINE -->
-    <section class="section-padding" id="journey">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-kicker">// Milestones</span>
-                <h2 class="section-title">Developer Journey</h2>
-                <p class="section-subtitle">A chronological record of education, projects, and growth.</p>
-            </div>
-
-            <div class="timeline-track">
-                
-                <div class="timeline-node">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card spotlight-card">
-                        <span class="timeline-date">2022 — 2024</span>
-                        <h4 class="timeline-heading">Pre-University Course (12th / PUC)</h4>
-                        <p class="timeline-body">Studied Science Stream (PCMB) at Surana Independent P.U College, graduating with an exceptional distinction of 94.5%.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-node">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card spotlight-card">
-                        <span class="timeline-date">2024 — 2028</span>
-                        <h4 class="timeline-heading">B.Tech in Artificial Intelligence & Machine Learning</h4>
-                        <p class="timeline-body">Commenced engineering degree at Alliance University, Bangalore, focusing on algorithms, deep learning, and software architecture.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-node">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card spotlight-card">
-                        <span class="timeline-date">June 2026</span>
-                        <h4 class="timeline-heading">Engineered PromptDNA</h4>
-                        <p class="timeline-body">Designed and published an AI prompt intelligence coach featuring 0-100 hybrid scoring and user behavioral archetype classification.</p>
-                    </div>
-                </div>
-
-                <div class="timeline-node">
-                    <div class="timeline-dot"></div>
-                    <div class="timeline-card spotlight-card">
-                        <span class="timeline-date">July 2026</span>
-                        <h4 class="timeline-heading">Engineered MemoryOS</h4>
-                        <p class="timeline-body">Constructed a second-brain semantic retrieval platform integrating Sentence-Transformers embeddings, ChromaDB vector indexing, and Groq LLaMA 3.3.</p>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- CREDENTIALS: 3-COLUMN GRID -->
-    <section class="section-padding" id="credentials">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-kicker">// Qualifications</span>
-                <h2 class="section-title">Education, Certifications & Achievements</h2>
-                <p class="section-subtitle">Academic foundations, verified industry credentials, and milestones.</p>
-            </div>
-
-            <div class="tri-grid">
-                
-                <!-- Education Column -->
-                <div>
-                    <h3 class="column-header">
-                        <span>🎓</span> Education
-                    </h3>
-                    <div class="card-stack">
-                        <div class="tri-card spotlight-card">
-                            <span class="tri-card-badge">2024 — 2028</span>
-                            <div class="tri-card-title">B.Tech in AI & ML</div>
-                            <div class="tri-card-sub">Alliance University, Bangalore</div>
-                            <div class="tri-card-desc">DSA, Machine Learning, Database Management Systems.</div>
-                        </div>
-
-                        <div class="tri-card spotlight-card">
-                            <span class="tri-card-badge">2022 — 2024</span>
-                            <div class="tri-card-title">Pre-University Course (12th)</div>
-                            <div class="tri-card-sub">Surana Independent P.U College</div>
-                            <div class="tri-card-desc">Science Stream (PCMB) • <strong>94.5% Distinction</strong></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Certifications Column -->
-                <div>
-                    <h3 class="column-header">
-                        <span>📜</span> Certifications
-                    </h3>
-                    <div class="card-stack">
-                        <div class="tri-card spotlight-card">
-                            <div class="tri-card-title">OCI 2025 Certified AI Foundations Associate</div>
-                            <div class="tri-card-sub">Oracle • 2025</div>
-                        </div>
-
-                        <div class="tri-card spotlight-card">
-                            <div class="tri-card-title">Data Analytics Job Simulation</div>
-                            <div class="tri-card-sub">Deloitte (via Forage) • 2026</div>
-                        </div>
-
-                        <div class="tri-card spotlight-card">
-                            <div class="tri-card-title">TCS iON Career Edge – Young Professional</div>
-                            <div class="tri-card-sub">TCS • 2026</div>
-                        </div>
-
-                        <div class="tri-card spotlight-card">
-                            <div class="tri-card-title">Data Structures and Algorithms</div>
-                            <div class="tri-card-sub">NPTEL • 2026</div>
-                        </div>
-
-                        <div class="tri-card spotlight-card">
-                            <div class="tri-card-title">Introduction to Database Systems</div>
-                            <div class="tri-card-sub">NPTEL • 2026</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Achievements Column -->
-                <div>
-                    <h3 class="column-header">
-                        <span>🏆</span> Achievements
-                    </h3>
-                    <div class="card-stack">
-                        <div class="tri-card spotlight-card">
-                            <span class="tri-card-badge">National AI Hackathon</span>
-                            <div class="tri-card-title">Build with AI: Code for Communities</div>
-                            <div class="tri-card-sub">Organised by Hack2Skill • Second Edition (2026)</div>
-                            <div class="tri-card-desc">Engineered impactful AI solutions addressing real-world community challenges in a nationwide hackathon.</div>
-                        </div>
-
-                        <div class="tri-card spotlight-card">
-                            <span class="tri-card-badge">Hackathons & AI Challenges</span>
-                            <div class="tri-card-title">MemoryVerse AI 2026</div>
-                            <div class="tri-card-sub">Organised by Unstop • 2026</div>
-                            <div class="tri-card-desc">Participated in skill-based national challenge with verified proof-of-work submission.</div>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- CONTACT SECTION -->
-    <section class="section-padding" id="contact">
-        <div class="container">
-            <div class="contact-box spotlight-card">
-                <span class="section-kicker">// Get in Touch</span>
-                <h2 class="contact-heading">Let's Build Something Intelligent.</h2>
-                <p class="contact-desc">
-                    I am actively open to AI/ML research fellowships, engineering internships, and collaborative software projects. Feel free to connect directly.
-                </p>
-                
-                <div class="contact-actions">
-                    <a href="mailto:likith301206@gmail.com" class="btn btn-primary">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                        likith301206@gmail.com
-                    </a>
-                    <a href="https://www.linkedin.com/in/likithb11011" target="_blank" class="btn btn-secondary">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                        LinkedIn Profile
-                    </a>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- FOOTER -->
-    <footer>
+    <footer class="site-footer">
         <div class="container footer-content">
-            <div class="footer-brand">Likith B</div>
-            <div class="footer-meta">
-                &copy; 2026 Likith B. Crafted for AI & Machine Learning Research.
+            <div class="footer-brand">Likith B · Bangalore, India</div>
+            <div class="footer-links">
+                <a href="https://github.com/Likith11011" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://www.linkedin.com/in/likithb11011" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="resume.html" target="_blank" rel="noopener noreferrer">Standalone Resume</a>
+                <a href="#home">Back to top</a>
             </div>
+            <div class="footer-meta">&copy; 2026 Likith B</div>
         </div>
     </footer>
 
     <!-- RESUME MODAL VIEWER -->
-    <div class="modal-overlay" id="resumeModal" onclick="closeResumeModal(event)">
+    <div class="modal-overlay" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" onclick="closeResumeModal(event)">
         <div class="modal-container" onclick="event.stopPropagation()">
             <div class="modal-header">
-                <h3 class="modal-title">Likith B — ATS Resume Preview</h3>
+                <h3 class="modal-title" id="resumeModalTitle">Likith B — ATS Resume Preview</h3>
                 <div class="modal-actions">
-                    <button class="btn btn-primary" style="padding: 0.45rem 1rem; font-size: 0.825rem;" onclick="printResume()">
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
+                    <button type="button" class="btn btn-primary btn-sm" onclick="printResume()">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"></polyline><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path><rect x="6" y="14" width="12" height="8"></rect></svg>
                         Print / Save PDF
                     </button>
-                    <button class="close-btn" onclick="toggleModal(false)">&times;</button>
+                    <a href="resume.html" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Open Tab</a>
+                    <button type="button" class="close-btn" aria-label="Close resume modal" onclick="toggleModal(false)">&times;</button>
                 </div>
             </div>
             <div class="modal-body">
-                <iframe src="resume.html" id="resumeIframe"></iframe>
+                <iframe src="resume.html" id="resumeIframe" title="ATS Resume Preview"></iframe>
             </div>
         </div>
     </div>
 
     <!-- TOAST NOTIFICATION -->
-    <div class="toast-container" id="toastContainer">
+    <div class="toast-container" id="toastContainer" role="status" aria-live="polite">
         <div class="toast" id="toast">
-            <span style="color: var(--accent-cyan); font-size: 1.1rem;">✓</span>
-            <span id="toastMessage">Email address copied to clipboard!</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>
+            <span id="toastMessage">Email address copied to clipboard</span>
         </div>
     </div>
 
-    <!-- JAVASCRIPT LOGIC -->
     <script src="script.js"></script>
 </body>
 </html>
